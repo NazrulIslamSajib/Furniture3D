@@ -9,9 +9,7 @@ import {
 } from "three/examples/jsm/Addons.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
-/**
- * Debug
- */
+
 ///const gui = new GUI(); 
 
 
@@ -38,27 +36,19 @@ loadingManager.onError = (url) => {
   console.error("Failed to load:", url);
   loaderText.textContent = "Error loading some files";
 };
-/* loading end */
 
-/**
- * Base
- */
-// Canvas
+
+
 const canvas = document.querySelector("canvas.webgl");
 
 // Scene
 const scene = new THREE.Scene();
 
-/**
- * Loaders
- */
+
 const textureLoader = new THREE.TextureLoader(loadingManager);
 const gltfLoader = new GLTFLoader(loadingManager);
 
-/**
- * Texture list (side panel-e eigulo dekhabe)
- * path = public/textures folder-er file
- */
+
 const textures = [
   { name: "Texture 1", path: "/textures/1.jpg" },
   { name: "Texture 2", path: "/textures/2.jpg" },
@@ -66,14 +56,7 @@ const textures = [
   { name: "Texture 4", path: "/textures/4.jpg" },
 ];
 
-/**
- * Models list
- * name     = tab-er naam
- * path     = public folder-er GLB file
- * position = proti model-er nijer position
- * scale    = (optional) model boro/choto korte
- * onLoad   = (optional) load hoye gele special kaj
- */
+
 const models = [
   {
     name: "Model 1",
@@ -81,7 +64,7 @@ const models = [
     position: { x: -1.5, y: -1.5, z: 0 },
     scale: 1,
     onLoad: (model) => {
-      // Shudhu Model 1-er jonno default texture
+     
       const colorTexture = textureLoader.load("/textures/1.jpg");
       const object4 = model.getObjectByName("Object_46");
 
@@ -114,27 +97,25 @@ const models = [
   },
 ];
 
-/**
- * Model switching
- */
-let currentModel = null; // ekhon scene-e ja ache
-let mixer = null; // ekhon-er model-er animation player
-let requestedIndex = -1; // user shesh kon tab-e click korechilo
 
-// ekbar load hoye gele ekhane jomma thakbe
+let currentModel = null; 
+let mixer = null; 
+let requestedIndex = -1; 
+
+
 const cache = {};
 
-// ekhon kon model dekhano hocche (0-3)
+
 let currentIndex = -1;
 
-// Remove kora object gulo (proti model-er alada list), jate Undo kora jay
+
 const removedByModel = {};
 
 const showModel = (index) => {
-  // model bodlale ager selection muche felo
+
   deselect();
 
-  // ager model scene theke soraao
+
   if (currentModel) {
     scene.remove(currentModel);
   }
@@ -146,14 +127,12 @@ const showModel = (index) => {
 
   scene.add(currentModel);
 
-  // ei model-e kichu remove kora thakle Undo button dekhao
   updateRestoreButton();
 };
 
 const loadModel = (index) => {
   requestedIndex = index;
 
-  // ager load hoye thakle sorasori dekhao
   if (cache[index]) {
     showModel(index);
     return;
@@ -177,10 +156,10 @@ const loadModel = (index) => {
         model.scale.setScalar(config.scale);
       }
 
-      // model-er special kaj thakle koro
+     
       if (config.onLoad) config.onLoad(model);
 
-      // animation thakle chalu koro
+  
       let modelMixer = null;
       if (gltf.animations.length > 0) {
         modelMixer = new THREE.AnimationMixer(model);
@@ -189,7 +168,6 @@ const loadModel = (index) => {
 
       cache[index] = { model, mixer: modelMixer };
 
-      // load hote hote user onno tab-e chole gele eta dekhaio na
       if (requestedIndex === index) {
         showModel(index);
       }
@@ -209,9 +187,7 @@ const loadModel = (index) => {
   );
 };
 
-/**
- * Tabs
- */
+
 const tabs = document.querySelectorAll(".tab");
 
 tabs.forEach((tab) => {
@@ -225,14 +201,10 @@ tabs.forEach((tab) => {
   });
 });
 
-// Prothome Model 1 dekhao
+
 loadModel(0);
 
-/**
- * Lights
- * HDR environment-ei alo ache, tai ambient light off rakha hoyeche.
- * Dorkar hole // soriye chalu koro.
- */
+
 const ambientLight = new THREE.AmbientLight("white", 2);
 // scene.add(ambientLight);
 
@@ -261,7 +233,7 @@ window.addEventListener("resize", () => {
   renderer.setSize(sizes.width, sizes.height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // Mota line-er resolution update (na hole line-er motai gondogol hoy)
+  
   selectionMaterial.resolution.set(sizes.width, sizes.height);
 });
 
@@ -295,9 +267,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.05;
 // controls.autoRotate = true;
 
-/**
- * HDR Environment
- */
+
 const rgbeLoader = new RGBELoader(loadingManager);
 
 rgbeLoader.load("/warm_restaurant_night_4k.hdr", (texture) => {
@@ -307,9 +277,7 @@ rgbeLoader.load("/warm_restaurant_night_4k.hdr", (texture) => {
   scene.background = texture;
 });
 
-/**
- * Object selection + texture change
- */
+
 const panel = document.getElementById("panel");
 const panelTitle = document.getElementById("panelTitle");
 const swatchesBox = document.getElementById("swatches");
@@ -317,11 +285,11 @@ const resetBtn = document.getElementById("resetBtn");
 const removeBtn = document.getElementById("removeBtn");
 const restoreBtn = document.getElementById("restoreBtn");
 
-let selectedMesh = null; // ekhon je object select kora ache
+let selectedMesh = null; 
 
-// ---------- Mota selection box ----------
+
 const SELECTION_COLOR = "#B4C1FF";
-const SELECTION_WIDTH = 4; // pixel-e. Ekhane barao ba komao
+const SELECTION_WIDTH = 4; 
 
 const selectionMaterial = new LineMaterial({
   color: SELECTION_COLOR,
@@ -329,20 +297,20 @@ const selectionMaterial = new LineMaterial({
 });
 selectionMaterial.resolution.set(sizes.width, sizes.height);
 
-// 1 x 1 x 1 box-er 12ta dhar (pore object-er size onujayi boro-choto hobe)
+
 const half = 0.5;
 const edges = [
-  // niche-r 4ta dhar
+
   -half, -half, -half,  half, -half, -half,
    half, -half, -half,  half, -half,  half,
    half, -half,  half, -half, -half,  half,
   -half, -half,  half, -half, -half, -half,
-  // upor-er 4ta dhar
+  
   -half,  half, -half,  half,  half, -half,
    half,  half, -half,  half,  half,  half,
    half,  half,  half, -half,  half,  half,
   -half,  half,  half, -half,  half, -half,
-  // 4ta khara dhar
+
   -half, -half, -half, -half,  half, -half,
    half, -half, -half,  half,  half, -half,
    half, -half,  half,  half,  half,  half,
@@ -357,7 +325,7 @@ selectionBox.frustumCulled = false;
 
 const selectionBounds = new THREE.Box3();
 
-// select kora object-er jaygay ar size-e box-ke boshai
+
 const updateSelectionBox = () => {
   if (!selectedMesh) return;
 
@@ -366,14 +334,14 @@ const updateSelectionBox = () => {
   selectionBounds.getSize(selectionBox.scale);
 };
 
-// Texture ekbar load hole cache-e thakbe
+
 const textureCache = {};
 
 const getTexture = (path) => {
   if (!textureCache[path]) { 
 
     const texture = textureLoader.load(path);
-    texture.flipY = false; // GLB model-er UV-er sathe milanor jonno
+    texture.flipY = false; 
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
@@ -382,7 +350,7 @@ const getTexture = (path) => {
   return textureCache[path];
 };
 
-// mesh-er material (ekta ba onek) shob-er upor kaj korar helper
+
 const forEachMaterial = (mesh, callback) => {
   const materials = Array.isArray(mesh.material)
     ? mesh.material
@@ -390,8 +358,7 @@ const forEachMaterial = (mesh, callback) => {
   materials.forEach(callback);
 };
 
-// Material onno object-er sathe shared thakte pare.
-// Tai prothombar select korle clone kore nei, jate shudhu eta-i bodlay.
+
 const prepareMaterial = (mesh) => {
   if (mesh.userData.materialReady) return;
 
@@ -427,7 +394,7 @@ const selectMesh = (mesh) => {
   selectedMesh = mesh;
   prepareMaterial(mesh);
 
-  /* box er width and height and depth with cm */
+  
   const box = new THREE.Box3().setFromObject(selectedMesh);
   const size = new THREE.Vector3();
   box.getSize(size);
@@ -435,11 +402,9 @@ const selectMesh = (mesh) => {
   console.log("Height:", size.y * 100);
   console.log("Depth:", size.z * 100);
 
-  // select kora object-er chardike mota box
   updateSelectionBox();
   scene.add(selectionBox);
 
-  // panel dekhao
   panelTitle.textContent = mesh.name || "Selected object";
   panel.classList.remove("hidden");
   clearActiveSwatch();
@@ -459,10 +424,9 @@ const applyTexture = (path) => {
 
   forEachMaterial(selectedMesh, (material) => {
     material.map = texture;
-    material.color.set("#ffffff"); // rong texture-ke dhoke na dey
+    material.color.set("#ffffff"); 
 
-    // Texture jeno original chobir moto dekhay:
-    // dhatur/chokchoke bhab bondho, jate HDR-er protifolon chobi-ke bodlay na dey
+
     if ("metalness" in material) {
       material.metalness = 0;
       material.roughness = 1;
@@ -472,7 +436,7 @@ const applyTexture = (path) => {
   });
 };
 
-// Panel-e texture-er thumbnail button banai
+
 textures.forEach((item) => {
   const button = document.createElement("button");
   button.className = "swatch";
@@ -488,7 +452,7 @@ textures.forEach((item) => {
   swatchesBox.appendChild(button);
 });
 
-// Reset: ager texture ar rong-e fire jao
+
 resetBtn.addEventListener("click", () => {
   if (!selectedMesh) return;
 
@@ -507,11 +471,7 @@ resetBtn.addEventListener("click", () => {
   clearActiveSwatch();
 });
 
-/**
- * Object remove + Undo
- */
 
-// Undo button-e kotota remove kora ache dekhao (kichu na thakle lukiye rakho)
 const updateRestoreButton = () => {
   const list = removedByModel[currentIndex] || [];
 
@@ -519,7 +479,7 @@ const updateRestoreButton = () => {
   restoreBtn.textContent = `↩ Undo remove (${list.length})`;
 };
 
-// Select kora object model theke soriye felo
+
 removeBtn.addEventListener("click", () => {
   if (!selectedMesh) return;
 
@@ -527,7 +487,7 @@ removeBtn.addEventListener("click", () => {
   const parent = mesh.parent;
   if (!parent) return;
 
-  // parent theke soraole raycaster-o ar eta khuje pabe na
+ 
   parent.remove(mesh);
 
   if (!removedByModel[currentIndex]) removedByModel[currentIndex] = [];
@@ -537,7 +497,7 @@ removeBtn.addEventListener("click", () => {
   updateRestoreButton();
 });
 
-// Shesh remove kora object-ta abar ferot ano
+
 restoreBtn.addEventListener("click", () => {
   const list = removedByModel[currentIndex];
   if (!list || list.length === 0) return;
@@ -548,9 +508,8 @@ restoreBtn.addEventListener("click", () => {
   updateRestoreButton();
 });
 
-/**
- * Mouse click -> raycaster
- */
+
+
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 const downPosition = { x: 0, y: 0 };
@@ -561,7 +520,7 @@ canvas.addEventListener("pointerdown", (event) => {
 });
 
 canvas.addEventListener("pointerup", (event) => {
-  // mouse diye ghurano (drag) hole select korbo na, shudhu click hole
+
   const moved = Math.hypot(
     event.clientX - downPosition.x,
     event.clientY - downPosition.y
@@ -582,22 +541,20 @@ canvas.addEventListener("pointerup", (event) => {
   if (hit) {
     selectMesh(hit.object);
   } else {
-    deselect(); // faka jaygay click korle select bad
+    deselect();
   }
 });
 
-/**
- * Animate
- */
+
 const clock = new THREE.Clock();
 
 const tick = () => {
   const deltaTime = clock.getDelta();
 
-  // ekhon-er model-er animation cholbe
+
   if (mixer) mixer.update(deltaTime);
 
-  // animation-er shathe selection box-o nore
+
   updateSelectionBox();
 
   controls.update();
