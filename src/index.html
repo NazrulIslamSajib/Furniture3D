@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Furniture Configurator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body> 
+
+
+
+    <div id="loader">
+      <div class="loader-content">
+        <div class="spinner"></div>
+        <p id="loader-text">Loading... 0%</p>
+        <div class="loader-bar"><div id="loader-fill"></div></div>
+      </div>
+   </div>  
+
+    <canvas class="webgl"></canvas>
+
+    <!-- Model change korar tab -->
+    <div class="tabs">
+      <button class="tab active" data-index="0">Model 1</button>
+      <button class="tab" data-index="1">Model 2</button>
+      <button class="tab" data-index="2">Model 3</button>
+      <button class="tab" data-index="3">Model 4</button>
+    </div>
+
+    <div class="panel hidden" id="panel">
+    <h3 class="panel-title" id="panelTitle">Select Object to Texture</h3>
+    <div class="swatches" id="swatches"></div>
+    <button class="reset-btn" id="resetBtn">Reset</button>
+    <button class="remove-btn" id="removeBtn">Remove object</button> 
+      <!-- Remove kora object ferot anar button -->
+  
+  </div>
+    <button class="restore-btn hidden" id="restoreBtn">↩ Undo remove (0)</button>
+
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
